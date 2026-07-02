@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventNest · College event hub</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f9fafc;
+      color: #1e1e2f;
+      line-height: 1.5;
+    }
+
+    /* ---- container & utility ---- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---- header / nav ---- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #1e1e2f;
+    }
+
+    .logo i {
+      color: #4f6ef7;
+      font-size: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      color: #2d3a4b;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #4f6ef7;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #d0d7e5;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e1e2f;
+      cursor: default;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #4f6ef7;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: white;
+      cursor: default;
+      box-shadow: 0 6px 14px rgba(79, 110, 247, 0.25);
+      transition: 0.2s;
+    }
+
+    .btn-primary i {
+      margin-right: 6px;
+    }
+
+    /* ---- hero section ---- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3.5rem 0 4rem 0;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1 1 380px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4f6ef7;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1.2rem;
+      color: #14141f;
+    }
+
+    .hero-content h1 span {
+      color: #4f6ef7;
+      background: linear-gradient(145deg, #4f6ef7, #7a4ff7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #3f4a5c;
+      max-width: 500px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e1e2f;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #5d6b7e;
+      font-weight: 450;
+    }
+
+    .hero-image {
+      flex: 1 1 380px;
+      background: linear-gradient(135deg, #eef2ff 0%, #dfe6fa 100%);
+      padding: 2rem 1.5rem;
+      border-radius: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 260px;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .hero-image i {
+      font-size: 6rem;
+      color: #4f6ef7;
+      opacity: 0.9;
+      filter: drop-shadow(0 8px 16px rgba(79, 110, 247, 0.2));
+    }
+
+    .hero-image .floating-icon {
+      position: absolute;
+      background: white;
+      border-radius: 60px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #1e1e2f;
+    }
+
+    .floating-icon.top {
+      top: 15%;
+      left: 10%;
+    }
+
+    .floating-icon.bottom {
+      bottom: 18%;
+      right: 10%;
+    }
+
+    .floating-icon i {
+      font-size: 1.2rem;
+      color: #4f6ef7;
+      filter: none;
+    }
+
+    /* ---- section title ---- */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin: 2.5rem 0 1.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-title i {
+      color: #4f6ef7;
+      font-size: 2rem;
+    }
+
+    /* ---- category cards ---- */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 0.8rem;
+      text-align: center;
+      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.04);
+      transition: 0.25s ease;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      cursor: default;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(79, 110, 247, 0.12);
+      border-color: #e0e8ff;
+    }
+
+    .category-card i {
+      font-size: 2.4rem;
+      color: #4f6ef7;
+      margin-bottom: 0.5rem;
+    }
+
+    .category-card h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .category-card p {
+      font-size: 0.85rem;
+      color: #5d6b7e;
+    }
+
+    /* ---- event cards ---- */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 3rem 0;
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.5rem 1.5rem 1.8rem;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f0f3fa;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card:hover {
+      box-shadow: 0 24px 40px -16px rgba(79, 110, 247, 0.15);
+      border-color: #d6e0ff;
+    }
+
+    .event-date {
+      display: inline-block;
+      background: #eef2ff;
+      border-radius: 60px;
+      padding: 0.2rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4f6ef7;
+      letter-spacing: 0.3px;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+    }
+
+    .event-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .event-location {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #5d6b7e;
+      font-size: 0.9rem;
+      margin: 0.4rem 0 0.8rem 0;
+    }
+
+    .event-location i {
+      color: #4f6ef7;
+      width: 1rem;
+    }
+
+    .event-desc {
+      color: #2f3b4b;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .event-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #edf2f9;
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    .event-tag {
+      background: #f2f4fc;
+      padding: 0.2rem 0.8rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #2f3b4b;
+    }
+
+    .event-tag i {
+      margin-right: 4px;
+      color: #4f6ef7;
+    }
+
+    .event-btn {
+      background: transparent;
+      border: 1px solid #d0dae9;
+      border-radius: 60px;
+      padding: 0.3rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #1e1e2f;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .event-btn i {
+      margin-left: 6px;
+      font-size: 0.7rem;
+    }
+
+    .event-btn:hover {
+      background: #4f6ef7;
+      border-color: #4f6ef7;
+      color: white;
+    }
+
+    /* ---- CTA section ---- */
+    .cta-section {
+      background: linear-gradient(135deg, #1e1e3f 0%, #2a2a5a 100%);
+      border-radius: 48px;
+      padding: 3.5rem 3rem;
+      margin: 3.5rem 0 3rem 0;
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 28px 40px -16px rgba(30, 30, 63, 0.3);
+    }
+
+    .cta-text h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .cta-text p {
+      opacity: 0.7;
+      font-size: 1.1rem;
+      margin-top: 0.3rem;
+    }
+
+    .cta-btn {
+      background: white;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1e1e3f;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: default;
+      box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.2);
+      transition: 0.15s;
+    }
+
+    .cta-btn i {
+      font-size: 1.2rem;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.02);
+      background: #f0f4ff;
+    }
+
+    /* ---- footer ---- */
+    footer {
+      border-top: 1px solid #e4eaf2;
+      padding: 2rem 0 1.8rem 0;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #526077;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #526077;
+      font-weight: 450;
+    }
+
+    .footer-links a:hover {
+      color: #4f6ef7;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 1.2rem;
+    }
+
+    .social-icons i {
+      color: #526077;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .social-icons i:hover {
+      color: #4f6ef7;
+    }
+
+    /* ---- responsive adjustments ---- */
+    @media (max-width: 750px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+      .nav-actions {
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-stats {
+        gap: 1.8rem;
+      }
+      .cta-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+      }
+      .cta-btn {
+        margin-top: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .hero-image {
+        min-height: 180px;
+      }
+      .floating-icon {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- header -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <i class="fas fa-calendar-check"></i>
+        <span>EventNest</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Events</a>
+        <a href="#">Calendar</a>
+        <a href="#">Communities</a>
+        <a href="#">About</a>
+      </div>
+      <div class="nav-actions">
+        <span class="btn-outline"><i class="far fa-user"></i> Sign in</span>
+        <span class="btn-primary"><i class="fas fa-plus-circle"></i> Create</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fas fa-sparkles"></i>  college · 2026</span>
+      <h1>Where <span>campus</span> comes<br> together</h1>
+      <p>Discover, organize, and join events — all in one nest. Built for students, by students.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">120+</span>
+          <span class="stat-label">live events</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4.8k</span>
+          <span class="stat-label">active nesters</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">6</span>
+          <span class="stat-label">clubs</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <i class="fas fa-calendar-alt"></i>
+      <div class="floating-icon top"><i class="fas fa-music"></i>  Spring fest</div>
+      <div class="floating-icon bottom"><i class="fas fa-users"></i>  48 going</div>
+    </div>
+  </section>
+
+  <!-- categories -->
+  <div class="section-title">
+    <i class="fas fa-tag"></i>  Explore categories
+  </div>
+  <div class="category-grid">
+    <div class="category-card"><i class="fas fa-microphone-alt"></i><h4>Workshops</h4><p>12 events</p></div>
+    <div class="category-card"><i class="fas fa-futbol"></i><h4>Sports</h4><p>8 events</p></div>
+    <div class="category-card"><i class="fas fa-paint-brush"></i><h4>Arts</h4><p>15 events</p></div>
+    <div class="category-card"><i class="fas fa-code"></i><h4>Tech</h4><p>9 events</p></div>
+    <div class="category-card"><i class="fas fa-hand-holding-heart"></i><h4>Volunteer</h4><p>6 events</p></div>
+  </div>
+
+  <!-- upcoming events -->
+  <div class="section-title">
+    <i class="fas fa-calendar-week"></i>  Upcoming highlights
+  </div>
+  <div class="event-grid">
+
+    <div class="event-card">
+      <span class="event-date"><i class="far fa-calendar-alt"></i>  Jul 12, 2026</span>
+      <h3>Design Jam</h3>
+      <div class="event-location"><i class="fas fa-map-pin"></i>  Creative Hub, Room 204</div>
+      <div class="event-desc">Collab with design students — bring your sketchbook and ideas.</div>
+      <div class="event-footer">
+        <span class="event-tag"><i class="fas fa-user-friends"></i> 28 spots</span>
+        <span class="event-btn">RSVP <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <span class="event-date"><i class="far fa-calendar-alt"></i>  Jul 15, 2026</span>
+      <h3>AI & Future Talks</h3>
+      <div class="event-location"><i class="fas fa-map-pin"></i>  STEM auditorium</div>
+      <div class="event-desc">Keynote by Prof. Mehta + student panel on generative AI.</div>
+      <div class="event-footer">
+        <span class="event-tag"><i class="fas fa-user-friends"></i> 45 spots</span>
+        <span class="event-btn">RSVP <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <span class="event-date"><i class="far fa-calendar-alt"></i>  Jul 18, 2026</span>
+      <h3>Outdoor Movie Night</h3>
+      <div class="event-location"><i class="fas fa-map-pin"></i>  Main lawn</div>
+      <div class="event-desc">Classic film under the stars. Bring blankets and snacks!</div>
+      <div class="event-footer">
+        <span class="event-tag"><i class="fas fa-user-friends"></i> 60 spots</span>
+        <span class="event-btn">RSVP <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- cta -->
+  <div class="cta-section">
+    <div class="cta-text">
+      <h2>Ready to host your own?</h2>
+      <p>Launch an event in minutes and reach the whole campus.</p>
+    </div>
+    <div class="cta-btn">
+      <i class="fas fa-feather-alt"></i> Start an event
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+      <a href="#">Help</a>
+    </div>
+    <div class="social-icons">
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-discord"></i>
+      <i class="fab fa-github"></i>
+    </div>
+    <div style="font-size:0.9rem; opacity:0.7;">
+      &copy; 2026 EventNest · college edition
+    </div>
+  </footer>
+
+</div> <!-- container -->
+</body>
+</html>
