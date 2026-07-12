@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventNest · login</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f5f7fc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 460px;
+      background: white;
+      border-radius: 44px;
+      box-shadow: 0 30px 60px -20px rgba(0, 20, 40, 0.15), 0 10px 30px -10px rgba(0, 0, 0, 0.03);
+      padding: 2.8rem 2.2rem 2.5rem;
+      transition: 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(2px);
+    }
+
+    /* ---- brand / header ---- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #1e1e2f;
+      margin-bottom: 0.3rem;
+    }
+
+    .brand i {
+      color: #4f6ef7;
+      font-size: 2.2rem;
+    }
+
+    .subhead {
+      color: #5f6d84;
+      font-size: 1rem;
+      margin-bottom: 2.2rem;
+      font-weight: 450;
+      letter-spacing: -0.2px;
+    }
+
+    .subhead span {
+      color: #4f6ef7;
+      font-weight: 600;
+    }
+
+    /* ---- form ---- */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1f2a3f;
+      margin-bottom: 0.4rem;
+    }
+
+    .input-icon-wrap {
+      position: relative;
+    }
+
+    .input-icon-wrap i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8b9ab5;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .input-icon-wrap input {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 3rem;
+      border: 1.5px solid #e3e9f2;
+      border-radius: 60px;
+      background: #fafbff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+      color: #141824;
+    }
+
+    .input-icon-wrap input:focus {
+      border-color: #4f6ef7;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(79, 110, 247, 0.08);
+    }
+
+    .input-icon-wrap input::placeholder {
+      color: #a7b5cc;
+      font-weight: 400;
+    }
+
+    .input-icon-wrap input:focus + i {
+      color: #4f6ef7;
+    }
+
+    /* ---- options row ---- */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0 1.8rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #2b3850;
+      cursor: default;
+    }
+
+    .remember input[type="checkbox"] {
+      accent-color: #4f6ef7;
+      width: 1rem;
+      height: 1rem;
+      cursor: default;
+    }
+
+    .forgot-link {
+      color: #4f6ef7;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: 0.15s;
+      cursor: default;
+    }
+
+    .forgot-link:hover {
+      border-bottom-color: #4f6ef7;
+    }
+
+    /* ---- login button ---- */
+    .login-btn {
+      width: 100%;
+      background: #4f6ef7;
+      border: none;
+      padding: 0.95rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 12px 24px -8px rgba(79, 110, 247, 0.3);
+      transition: 0.2s;
+      cursor: default;
+      margin-top: 0.2rem;
+    }
+
+    .login-btn i {
+      font-size: 1rem;
+    }
+
+    .login-btn:hover {
+      background: #3f5de0;
+      transform: scale(1.01);
+      box-shadow: 0 16px 30px -8px rgba(79, 110, 247, 0.4);
+    }
+
+    /* ---- divider ---- */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0 1.5rem;
+      color: #9aabbf;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e0e7f0;
+    }
+
+    /* ---- social login ---- */
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-icon {
+      background: #f0f4fe;
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #2d3a55;
+      transition: 0.2s;
+      border: 1px solid transparent;
+      cursor: default;
+    }
+
+    .social-icon:hover {
+      background: white;
+      border-color: #d6e0ff;
+      color: #4f6ef7;
+      box-shadow: 0 8px 16px -6px rgba(79, 110, 247, 0.12);
+    }
+
+    /* ---- sign up link ---- */
+    .signup-text {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #3f4d66;
+      margin-top: 0.2rem;
+    }
+
+    .signup-text a {
+      color: #4f6ef7;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: 0.15s;
+      cursor: default;
+    }
+
+    .signup-text a:hover {
+      border-bottom-color: #4f6ef7;
+    }
+
+    /* ---- extra small tweaks ---- */
+    .input-icon-wrap .fa-envelope,
+    .input-icon-wrap .fa-lock {
+      pointer-events: none;
+    }
+
+    /* ---- responsive ---- */
+    @media (max-width: 480px) {
+      .login-wrapper {
+        padding: 2rem 1.5rem 2rem;
+        border-radius: 32px;
+      }
+      .brand {
+        font-size: 1.7rem;
+      }
+      .options-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+      .social-row {
+        gap: 0.8rem;
+      }
+      .social-icon {
+        width: 2.8rem;
+        height: 2.8rem;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* small decorative touch: back to home (optional) */
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #5f6d84;
+      font-weight: 450;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: 0.15s;
+      cursor: default;
+    }
+
+    .back-home i {
+      font-size: 0.8rem;
+      color: #4f6ef7;
+    }
+
+    .back-home:hover {
+      color: #1e1e2f;
+    }
+
+    /* ---- (no JS, fully static) ---- */
+  </style>
+</head>
+<body>
+<div class="login-wrapper">
+
+  <!-- back to home (just a visual link) -->
+  <div class="back-home">
+    <i class="fas fa-arrow-left"></i> back to home
+  </div>
+
+  <!-- brand -->
+  <div class="brand">
+    <i class="fas fa-calendar-check"></i>
+    <span>EventNest</span>
+  </div>
+  <div class="subhead">
+    welcome back, <span>nesters</span> · sign in to your campus hub
+  </div>
+
+  <!-- login form -->
+  <form>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <div class="input-icon-wrap">
+        <input type="email" id="email" placeholder="student@college.edu" value="alex.r@campus.edu">
+        <i class="fas fa-envelope"></i>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-icon-wrap">
+        <input type="password" id="password" placeholder="••••••••" value="12345678">
+        <i class="fas fa-lock"></i>
+      </div>
+    </div>
+
+    <!-- options -->
+    <div class="options-row">
+      <label class="remember">
+        <input type="checkbox" checked> Remember me
+      </label>
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </div>
+
+    <!-- login button -->
+    <button type="button" class="login-btn">
+      <i class="fas fa-arrow-right-to-bracket"></i>  Sign in
+    </button>
+  </form>
+
+  <!-- divider -->
+  <div class="divider">or continue with</div>
+
+  <!-- social icons -->
+  <div class="social-row">
+    <div class="social-icon"><i class="fab fa-google"></i></div>
+    <div class="social-icon"><i class="fab fa-apple"></i></div>
+    <div class="social-icon"><i class="fab fa-microsoft"></i></div>
+    <div class="social-icon"><i class="fab fa-github"></i></div>
+  </div>
+
+  <!-- sign up link -->
+  <div class="signup-text">
+    Don't have an account? <a href="#">Create one</a> — it's free.
+  </div>
+
+  <!-- tiny footnote: college edition -->
+  <div style="text-align: center; margin-top: 2rem; font-size: 0.75rem; color: #94a5bc; letter-spacing: 0.3px;">
+    <i class="fas fa-graduation-cap" style="margin-right: 4px;"></i>  EventNest · college edition 2026
+  </div>
+
+</div> <!-- login-wrapper -->
+</body>
+</html>
